@@ -1,0 +1,53 @@
+What Is Instrumentation?
+========================
+- the process of adding code or hooks that generate observability data (metrics, logs, traces).
+- It’s like wiring sensors into your system so it can talk back to you about what’s happening inside.
+
+
+Without instrumentation → no observability.
+With instrumentation → your system emits telemetry data.
+
+*******
+ANALOGY
+********
+Think of a race car:
+    - Speedometer → metric (speed over time)
+    - Black box recorder → logs (what happened, when)
+    - Telemetry tracker → traces (how each lap was driven)
+
+The act of installing those devices is instrumentation.
+
+
+
+
+Two Types of Instrumentation
+============================
+1. Manual Instrumentation
+--------------------------
+- You add tracing/metrics code yourself using SDKs.
+You decide exactly what to measure, where to start/stop spans, etc.
+→ More control, more effort.
+
+2. Automatic Instrumentation
+----------------------------
+- You use agents/libraries that hook into frameworks (Flask, FastAPI, Django, etc.)
+- They automatically generate traces, metrics, and logs for common operations (HTTP requests, DB queries, etc.).
+→ Less work, quick coverage.
+
+
+========================================
+Core Concept: “Instrumentation Points”
+=======================================
+Instrumentation is usually added at:
+    1. Entry points – incoming HTTP requests, RPC calls, message queues
+    2. Exit points – DB queries, API calls, file I/O
+    3. Critical logic – business functions, background jobs
+
+
+
+*********
+Mini Check
+**********
+- What’s the purpose of instrumentation?
+- What’s the difference between manual and automatic instrumentation?
+- Give one example of a function you’d instrument in a web app.
