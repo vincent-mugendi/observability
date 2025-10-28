@@ -32,3 +32,73 @@ Mastery Check Questions
 - What are the four components of an observable system?
 
 
+
+***************
+
+
+PILLARS OF Observability
+========================
+There are 3:
+    1. Metrics
+    2. logs
+    3. traces
+
+
+1. Metrics
+===========
+- numeric measurements of a system behaviour over time
+- ussually time-series data, tracking over time to detect trends or anomalies
+
+Example:
+    - CPU usage, memory consumption, request latency, no. of errors per minute
+
+
+Key Characterisics
+=================
+- Quantitative: Numbers you can measure
+- Aggregatable: You can sum, avaerga, or calculate percentiles
+- Fast to process: Good for dashboards & alerts
+
+Analogy
+=======
+Metrics = vital signs of a human:
+    - Heart rate (requests/sec)
+    - Blood pressure (latency)
+    - Temperature (CPU usage)
+
+They don’t tell you why you’re sick, but they tell you something is off.
+
+
+*******************
+Practical Mini-Task
+*******************
+Let’s get hands-on:
+
+1. Install Prometheus Node Exporter in WSL to collect system metrics:
+    sudo apt update
+    sudo apt install prometheus-node-exporter
+
+
+2. Start it:
+    sudo systemctl start prometheus-node-exporter
+
+
+3. Open http://localhost:9100/metrics in your browser.
+
+You’ll see all numeric metrics your Ubuntu WSL system exposes.
+
+Example metrics:
+    - node_cpu_seconds_total
+    - node_memory_MemAvailable_bytes
+    - node_network_receive_bytes_total
+
+4. Save a screenshot or copy 5 interesting metrics into your repo under examples/metrics-example/metrics.txt.
+
+
+
+*********************
+✅ Mini Mastery Check
+**********************
+1. Give 2 examples of metrics you could collect from a web app.
+2. Why are metrics usually time-series?
+3. Can metrics alone tell you why a request failed? Why or why not?
