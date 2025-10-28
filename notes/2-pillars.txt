@@ -115,3 +115,93 @@ Mini Task
 1. What extra information do logs give you that metrics don’t?
 2. What is the typical structure of a log entry?
 3. If you see a spike in request latency in metrics, how would logs help?
+
+
+
+
+
+***********************
+
+
+==========
+3. traces
+==========
+- records of the journey of a single request through a system, especially in distributed architectures
+
+Each request may touch multiple services (microservices, APIs, databases).
+A trace shows each step, duration, and status — the full path of the request.
+
+
+KEY CONCEPTS
+============
+Span → a single operation in the request journey (e.g., “query DB”, “call API”).
+Trace → collection of spans representing the entire request.
+Trace ID → unique identifier for a request that ties all spans together.
+Parent/Child relationships → show dependencies between spans.
+
+
+*******
+ANALOGY
+*******
+Logs = a diary entry
+Metrics = health stats
+Traces = a GPS map showing the route your request took
+    - You can see exactly which service slowed down or failed.
+
+
+
+*******************
+Practical Mini-Task
+*********************
+We’ll simulate a small trace with Python + OpenTelemetry. Don’t worry — it’s tiny:
+
+1. Install dependencies in WSL:
+    pip install opentelemetry-api opentelemetry-sdk opentelemetry-exporter-otlp
+
+2. Tiny Python example:
+
+###code####
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExporter
+
+trace.set_tracer_provider(TracerProvider())
+tracer = trace.get_tracer(__name__)
+
+# Export spans to console
+span_processor = SimpleSpanProcessor(ConsoleSpanExporter())
+trace.get_tracer_provider().add_span_processor(span_processor)
+
+with tracer.start_as_current_span("request"):
+    print("Handling request...")
+    with tracer.start_as_current_span("db_query"):
+        print("Querying database...")
+    with tracer.start_as_current_span("call_api"):
+        print("Calling external API...")
+
+####code######
+
+3. Run it
+    python trace_example.py
+
+Output shows spans and hierarchy:
+    Span(name="request", ...)
+        Span(name="db_query", ...)
+        Span(name="call_api", ...)
+
+
+===========
+MINI Task
+=========
+Copy the Python example into examples/tracing-example/trace_example.py.
+Run it in WSL.
+Paste the console output into trace_output.txt.
+Commit: "Lesson 2: Tracing example captured"
+
+
+===============
+✅ Mastery Check
+=================
+What is the difference between a span and a trace?
+Why are traces crucial in distributed systems?
+How would traces help you debug a latency spike you saw in metrics?
