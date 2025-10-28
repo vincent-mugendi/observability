@@ -30,6 +30,7 @@ Metrics = vital signs of a human:
 
 They don’t tell you why you’re sick, but they tell you something is off.
 
+- Metrics answer what is happening
 
 *******************
 Practical Mini-Task
@@ -64,3 +65,53 @@ Example metrics:
 1. Give 2 examples of metrics you could collect from a web app.
 2. Why are metrics usually time-series?
 3. Can metrics alone tell you why a request failed? Why or why not?
+
+
+
+***************
+
+2. logs
+=======
+- human readable records of events that happen inside a system, ussually writen sequentially
+- Think of logs as detailed journal entries.
+- Each entry often includes:
+    - Timestamp - when the event happened
+    - Severity/Level - info, warning, error, debug
+    - Message - what happened
+    - Context - which user, service, or request
+
+- They answer why is it happening
+
+
+*******************
+Practical Mini-Task
+********************
+Let’s see system logs using journalctl:
+
+1. Open your WSL terminal.
+
+2. Run:
+    journalctl -n 20
+
+
+Each line = one log entry
+Timestamp = when event happened
+Source = which service or kernel module
+Message = what happened
+
+
+*********
+Mini Task
+**********
+- In your repo, create examples/logs-example/logs.txt.
+- Run journalctl -n 20 in WSL.
+- Copy 5 interesting log lines into that file.
+- Commit: "Lesson 2: Logs example captured"
+
+
+=======================
+✅ Quick Mastery Check
+=======================
+1. What extra information do logs give you that metrics don’t?
+2. What is the typical structure of a log entry?
+3. If you see a spike in request latency in metrics, how would logs help?
