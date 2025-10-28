@@ -1,0 +1,34 @@
+What Is Observability?
+======================
+- Its the ability to understand what is happening inside a system by looking at its output
+
+
+Why It Exists
+=============
+Modern software is:
+    1) Distributed - many services talk over the network
+    2) Dynamic - Containers come and go, autoscaling happens
+    3) complex; multiple dependecies, async events and unpredictable failures
+
+Tradional monitoring - ie server is up or down - is not enough
+
+Components of Observability
+===========================
+1.) Instrumentation - Adding code or agents to collect data
+2.) Data: Metrics, logs, traces
+3.) Storage & Visualization - eg Prometheus, Grafana, Loki, Jaeger.
+4.) Correlation & Analysis - Connecting pieces of data to tell a story about system health
+
+
+***********
+CHECK POINT
+***********
+
+
+Mastery Check Questions
+=======================
+- How is monitoring different from observability?
+- Why does observability matter more in distributed systems?
+- What are the four components of an observable system?
+
+
